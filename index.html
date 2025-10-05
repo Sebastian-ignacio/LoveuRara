@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cio Love Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>💖 Cio hanya milik Rara 💖</h1>
+  <button id="startBtn">Hai kamu kesayangan Cio</button>
+
+  <div id="question">
+    <h2>Kamu sayang Cio ga?</h2>
+    <button id="yesBtn">Sayang banget 💕</button>
+    <button id="noBtn">Gak, Cio nyebelin 😝</button>
+  </div>
+
+  <div id="result">
+    <p id="loveMessage">Hehehe makasih ya sudah mau sama Cio, Cio sayang Rara. Wopyuu Rara 💖</p>
+    <img id="hugGif" src="https://media.tenor.com/bvE-b_2Q3xkAAAAC/cute-hug.gif" alt="Hug Gif">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+<script>
+    const startBtn = document.getElementById("startBtn");
+const questionDiv = document.getElementById("question");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const resultDiv = document.getElementById("result");
+
+// Klik tombol mulai
+startBtn.addEventListener("click", () => {
+  questionDiv.style.display = "block";
+  startBtn.style.display = "none";
+});
+
+// Fungsi untuk kabur random
+function moveButtonRandom(btn) {
+  const screenWidth = window.innerWidth;
+  const screenHeight = window.innerHeight;
+
+  // batas agar gak nutup tombol "Sayang banget"
+  const x = Math.random() * (screenWidth - 120) - screenWidth / 4;
+  const y = Math.random() * (screenHeight - 200) - screenHeight / 4;
+
+  btn.style.position = "relative";
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// Desktop: saat hover → kabur
+noBtn.addEventListener("mouseover", () => {
+  moveButtonRandom(noBtn);
+});
+
+// Mobile: saat tap → kabur
+noBtn.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  moveButtonRandom(noBtn);
+});
+
+// Tombol "Sayang banget"
+yesBtn.addEventListener("click", () => {
+  // Tampilkan pesan cinta & gif
+  resultDiv.style.display = "block";
+  questionDiv.style.display = "none";
+
+  // Animasi love berputar
+  for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    document.body.appendChild(heart);
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = Math.random() * window.innerHeight + "px";
+
+    setTimeout(() => { heart.remove(); }, 3000);
+  }
+});
+
+</script>
+</html>

@@ -1,0 +1,74 @@
+body {
+  background-color: pink;
+  font-family: "Comic Sans MS", cursive;
+  text-align: center;
+  padding: 40px 10px;
+  overflow: hidden;
+}
+
+h1 {
+  color: #d63384;
+  text-shadow: 2px 2px #fff;
+  font-size: clamp(20px, 6vw, 36px);
+}
+
+button {
+  background-color: #ff69b4;
+  border: none;
+  padding: 15px 25px;
+  margin: 10px;
+  border-radius: 30px;
+  font-size: clamp(14px, 4vw, 20px);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s, background-color 0.3s;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  max-width: 80%;
+}
+
+button:hover {
+  background-color: #ff1493;
+  transform: scale(1.1);
+}
+
+#question {
+  margin-top: 30px;
+  display: none;
+}
+
+#result {
+  display: none;
+  margin-top: 40px;
+}
+
+#loveMessage {
+  font-size: clamp(16px, 5vw, 22px);
+  color: #c2185b;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px #fff;
+  z-index: 10;
+  position: relative;
+  padding: 0 10px;
+}
+
+#hugGif {
+  max-width: 60%;
+  display: block;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  color: red;
+  animation: spin 2s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes spin {
+  from {transform: rotate(0deg);}
+  to {transform: rotate(360deg);}
+}
